@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fatima’s Journey</title>
+<meta name="claude:search" content="A personal dashboard for a nursing trainee living in Germany. Track deadlines, documents and Master’s programmes, chat with an AI assistant, practise German nursing words, budget and manage life admin. Indigo design with a colour for each section.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--sec:#5b4bdb;--bg:#f3f4fa;--card:#fff;--ink:#14163a;--mute:#626684;--line:#e3e5f0;--acc:#4f3fd1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0f22;--card:#181b36;--ink:#eef0ff;--mute:#a3a8cc;--line:#2b2f52;--acc:#b3a8ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0f22;--card:#181b36;--ink:#eef0ff;--mute:#a3a8cc;--line:#2b2f52;--acc:#b3a8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0}h2{font-size:1.25rem;margin-top:28px}
+aside{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:#11132e;color:#fff}.brand{display:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px;scrollbar-width:none}
+nav button{display:flex;gap:9px;align-items:center;background:none;border:0;color:#c9ccef;padding:10px 13px}nav button[aria-pressed=true]{background:var(--sec);color:#fff}
+nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+@media(min-width:900px){.app{display:grid;grid-template-columns:230px 1fr}aside{height:100vh}nav{flex-direction:column}.brand{display:block;font-weight:800;font-size:1.1rem;padding:24px 20px 8px}}
+main{min-width:0;padding:14px 14px 90px;max-width:1040px;width:100%;margin:auto}
+header{position:relative;overflow:hidden;border-radius:24px;padding:26px 22px;color:#fff;background:linear-gradient(125deg,#11132e 10%,var(--sec));box-shadow:0 20px 40px -24px var(--sec)}header div{position:relative}header p{margin:6px 0 0;opacity:.85}
+header svg{position:absolute;right:0;bottom:0;width:65%;height:100%;opacity:.18;fill:#fff}
+.clock{display:inline-block;margin:14px 8px 0 0;padding:4px 12px;border-radius:99px;background:#ffffff22;font-size:.82rem}
+button,select,input,textarea,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;max-width:100%}
+button,.btn{cursor:pointer;font-weight:600;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s}button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--sec)}:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
+button[data-send],.primary{background:var(--sec);color:#fff;border-color:var(--sec)}
+a{color:var(--acc)}.btn{color:var(--ink)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}.full,textarea{width:100%;margin-top:8px}.m{color:var(--mute);font-size:.88rem}
+.item,.tile,.uni{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 30px -26px #11132e}
+.item{padding:16px;margin:12px 0;border-top:3px solid var(--sec)}.item h3{margin:0 0 4px;font-size:1.02rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}.tile{text-align:center;padding:18px;white-space:normal;color:var(--ink);text-decoration:none}
+.unis{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin:14px 0;align-items:start}.uni{overflow:hidden;--sec:var(--u)}
+.head{display:flex;gap:12px;align-items:center;padding:16px;color:#fff;background:linear-gradient(125deg,var(--u),#11132e)}.head h3{margin:0;font-size:1rem}.head div div{font-size:.85rem;opacity:.85}
+.mono{width:52px;height:52px;flex:none;border-radius:15px;background:#fff;color:var(--u);display:grid;place-items:center;font-weight:800}.body{padding:14px 16px}.chip{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border-radius:99px;border:1px solid var(--u);font-size:.78rem}
+.ring{width:96px;height:96px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:800;background:radial-gradient(var(--card) 58%,transparent 60%),conic-gradient(var(--sec) calc(var(--p)*1%),var(--line) 0)}
+.big{font-weight:800;font-size:1.7rem}.flash{width:100%;min-height:140px;font-size:1.5rem}
+.breath{width:90px;height:90px;border-radius:50%;margin:30px auto;background:radial-gradient(#ffb4c6,var(--sec));animation:br 8s ease-in-out infinite}@keyframes br{50%{transform:scale(1.5)}}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--sec)}progress{width:100%;accent-color:var(--sec)}
+.chart{display:flex;gap:2px;height:110px}.chart button{flex:1;min-width:0;padding:0;border:0;border-radius:4px;background:var(--line);display:flex;align-items:flex-end}.chart i{width:100%;background:var(--sec);border-radius:4px}.chart .on{outline:2px solid var(--ink)}
+.task{border-top:1px solid var(--line);padding:10px 0}.tag{margin-left:8px;padding:2px 9px;border-radius:99px;background:#ffd59a;color:#2d1b3d;font-size:.8rem}summary{cursor:pointer}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;border-radius:18px;margin:10px 0;max-width:88%;width:fit-content}.msg.user{margin-left:auto;background:var(--sec);color:#fff}.msg.assistant{background:var(--card);border:1px solid var(--line)}
+.mail{background:var(--card);border:2px solid var(--sec);border-radius:18px;padding:16px;margin:10px 0;overflow-wrap:anywhere}.mail pre{white-space:pre-wrap;font:inherit}.idea{white-space:normal;border-radius:99px}.src{display:inline-block;font-size:.8rem;margin:0 8px 4px 0;overflow-wrap:anywhere}
+#fab{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;border:0;border-radius:99px;padding:13px 18px;background:#11132e;color:#fff}#fab[hidden]{display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:calc(76px + env(safe-area-inset-bottom,0px));background:#11132e;color:#fff;padding:10px 18px;border-radius:99px;z-index:20}
+#view{animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#three{position:absolute;right:0;top:0;width:58%;height:100%}@media(max-width:600px){#three{opacity:.55}}
+.tile,.uni{transition:transform .2s;transform-style:preserve-3d}.flash{animation:turn .4s}@keyframes turn{from{transform:perspective(700px) rotateY(90deg)}}
+.art{width:100%;max-height:230px}.shots{display:flex;gap:12px;overflow-x:auto;padding:8px 0}.shots figure{margin:0;flex:none}.shots img{height:170px;border-radius:16px;display:block;box-shadow:0 14px 26px -16px #000}
+#fab{width:62px;height:62px;padding:0;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#2563eb,#a21caf,#f0567a);box-shadow:0 14px 30px -10px #a21caf}#fab svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8}
+#panel{position:fixed;z-index:30;right:0;top:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;background:var(--bg);box-shadow:-20px 0 50px -20px #0008;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);animation:in .25s}#panel[hidden]{display:none}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#11132e;color:#fff}#chat{flex:1;min-height:0;display:flex;flex-direction:column}#log{flex:1;overflow-y:auto;padding:12px}.composer{padding:10px 12px;border-top:1px solid var(--line)}.composer textarea{margin:0 0 8px}
+.app{display:block}aside{height:auto;display:flex;align-items:center;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{display:none;padding:0 18px;white-space:nowrap;font:600 1.3rem Fraunces,serif}@media(min-width:1000px){.brand{display:block}}
+nav{flex-direction:row;flex:1;min-width:0}nav button{color:var(--mute);white-space:nowrap}
+main{max-width:none;padding:0}header{border-radius:0;min-height:360px;display:flex;align-items:center;padding:56px max(20px,calc(50% - 540px)) 80px;box-shadow:none;clip-path:ellipse(140% 100% at 50% 0)}
+h1,h2{font-family:Fraunces,serif}h1{font-size:clamp(2.2rem,7vw,4rem);max-width:10em}h2{font-size:1.7rem;margin-top:44px}
+#view{max-width:1120px;margin:auto;padding:10px 18px 40px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.cta[hidden]{display:none}.cta button{background:#fff;color:#11132e;border:0;border-radius:99px;padding:12px 22px}
+.feature{border:0;border-radius:24px;padding:24px;min-height:150px;text-align:left;color:#fff;background:linear-gradient(140deg,var(--c),#11132e)}.feature b{display:block;font:600 1.4rem Fraunces,serif}
+.dir{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.dir .item{margin:0;border:1px solid var(--line);border-radius:22px}.call{display:flex;justify-content:space-between;gap:8px;margin:6px 0;text-decoration:none}
+.mono img{max-width:100%;max-height:100%;object-fit:contain;padding:4px}
+footer{background:#11132e;color:#c9ccef;text-align:center;padding:34px 18px 100px}
+</style></head><body>
+<div class="app"><aside><div class="brand">Fatima’s Journey</div><nav id="nav" aria-label="Sections"></nav></aside><main><header><canvas id="three" aria-hidden="true"></canvas><div><h1 id="h1"></h1><p id="sub"></p><span class="clock" id="de"></span><span class="clock" id="pk"></span><div class="cta" id="cta"><button data-tab="Universities">Explore universities</button><button data-tab="Life">My contacts and help</button><button data-chat="1">Ask my assistant</button></div></div></header><div id="view"></div><footer>Fatima’s Journey. Study, work and life in Berlin, in one place.</footer></main></div><button id="fab" data-chat="1" aria-label="Open assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM12 7l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg></button><section id="panel" hidden aria-label="Assistant"><div class="ph"><b>✦ Assistant</b><button data-chat="1" aria-label="Close">✕</button></div><div id="chat"></div></section>
+<script>
+const K='fatima-v1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={st:{},link:{},note:{},docs:[],unis:[],tasks:[],money:[],date:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const DOCS=['ZAB certificate','Hochschulzugangsberechtigung (Senate, Berlin)','Bachelor degree certificate','Transcripts','Passport copy','CV (German)','Motivation letter','German language certificate','Ausbildung certificate (after final exam)','Berufsurkunde Pflegefachfrau','Module descriptions from Bachelor'];
+const E='https://www.',U=[
+['Gesundheit/Pflege – Berufspädagogik (M.A.)','Evangelische Hochschule Berlin','Teaching','Berlin','Part-time','No tuition','Needs a finished health Ausbildung, plus a Bachelor of 210 ECTS (or 180 with extra proof) with 90 ECTS in health/nursing and related subjects. Ask if psychology counts. German; apply June to 15 July.',E+'eh-berlin.de/studium/master/gesundheit/pflege-berufspaedagogik'],
+['Public Health (M.Sc.)','Berlin School of Public Health (ASH, Charité, TU)','Public health','Berlin','Part-time on request','No tuition','Public-health-relevant Bachelor, 180 ECTS. Full-time course; part-time only on application in justified cases. Grade-ranked. Apply by 15 July.',E+'ash-berlin.eu/en/study/study-programmes/master-public-health/admission/'],
+['Public Health, berufsbegleitend (M.Sc.)','Hochschule Fulda','Public health','Hesse','Part-time','No tuition listed','Requires a relevant graduate-level job at half time or more. Training alone may not count. Ask first.',E+'hs-fulda.de/studiengang/public-health-msc'],
+['Public Health, Teilzeit (M.Sc.)','Jade Hochschule, Oldenburg','Public health','Lower Saxony','Part-time','No tuition listed','Health-related Bachelor and German proof. Fees and ECTS needs to be confirmed.',E+'studis-online.de/studium/public-health/?abschluss=konsekutive-master&studienform=berufsbegleitend&gebuehren=ohne-gebuehren'],
+['Public Health (M.Sc.)','Universität Bielefeld','Public health','NRW','Check part-time','No tuition','Grade-restricted, German, apply by 15 July. Part-time option not verified.',E+'mygermanuniversity.com/master/public-health/14314'],
+['Public Health (two M.A. tracks)','Universität Bremen','Public health','Bremen','Check part-time','No tuition listed','German C1. Part-time option not verified.',E+'studis-online.de/studium/public-health/ohne-gebuehren/'],
+['Psychologie (M.Sc.), distance','FernUniversität in Hagen','Psychology','Distance','Part-time','Low fee','Not free: €11 per ECTS plus semester fees. Needs a B.Sc. Psychology graded 2.49 or better, or equivalent. Enrol 1 June to 31 July.',E+'fernuni-hagen.de/psychologie/studium/portale/mscpsy/faq/studienbedingungen-voraussetzungen.shtml']];
+const C={
+'Evangelische Hochschule Berlin':['immatrikulationsamt@eh-berlin.de','+49 30 845 82 146',['Bachelor with 210 ECTS, or 180 ECTS plus portfolio and proof','90 ECTS in health, nursing and related subjects (EHB form)','Finished health-profession Ausbildung','German language proof','Foreign degree: apply through uni-assist','Window: early June to 15 July']],
+'Berlin School of Public Health (ASH, Charité, TU)':['mscph-bewerbung@charite.de','+49 30 450 570 615 (student office)',['Public-health-relevant Bachelor, 180 ECTS','Bachelor certificate showing the grade','Online application, plus PDFs by email','Ask about German level and any subject test','Window: 1 June to 15 July']],
+'Hochschule Fulda':['susan.wank@gw.hs-fulda.de','+49 661 9640 6321',['Bachelor graded 2.5 or better (or 3 years’ relevant work and an interview)','Part-time: relevant graduate-level job, at least half time','German C1 if your school qualification is not from a German-language institution','Winter semester start']],
+'Jade Hochschule, Oldenburg':['christiane.heidenfelder@jade-hs.de','+49 441 7708 3715',['Bachelor with a health connection','German language proof','Ask: is 180 ECTS enough, is work experience needed, what are the fees?','Foreign degree: uni-assist, 1 April to 15 August']],
+'Universität Bielefeld':['studienberatung.gesundheit@uni-bielefeld.de','+49 521 106 67606',['Bachelor of at least 6 semesters','Project draft of about 10 pages','German language proof','Apply by 15 July']],
+'Universität Bremen':['u.meyerdierks@uni-bremen.de','+49 421 218 68502',['German C1 and English B2','Knowledge of epidemiology or statistics and social research','Listed for the Health Promotion track; winter start, limited places']],
+'FernUniversität in Hagen':['koordination.psychologie@fernuni-hagen.de','+49 2331 987 4488',['B.Sc. Psychology graded 2.49 or better, or equivalent','Enrol 1 June to 31 July','Fees per module']]};
+let AI=null;try{window.claude?.use('sample').then(a=>{AI=a})}catch(e){}
+let Q={busy:false,live:'',err:''};
+const book=()=>({'Meco Akademie (school)':'info@meco-akademie.de','Pro Seniore Märchenbrunnen (employer)':'berlin.maerchenbrunnen@pro-seniore.com',...Object.fromEntries(Object.entries(C).map(([k,v])=>[k,v[0]])),...S.contacts});
+const FILL=[['Email my school','Write an email to my school about '],['Email my employer','Write an email to my employer about '],['Email a university','Write an email to '],['Understand a German letter','Explain this letter in simple words: '],['Practise German','Practise a ward conversation in German with me.'],['Plan my week','Help me plan my week.']];
+function mailCard(m,i){const q=encodeURIComponent;return `<div class="mail"><div class="m">Draft, not sent yet</div><b>To:</b> ${esc(m.to)}<br><b>Subject:</b> ${esc(m.sub)}<pre>${esc(m.body)}</pre>${m.att.length?`<p><b>Attach before sending:</b><br>${m.att.map(a=>/^https?:/.test(S.link[a])?`<a href="${esc(S.link[a])}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)).join('<br>')}</p>`:''}<div class="row"><a class="btn primary" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${q(m.to)}&su=${q(m.sub)}&body=${q(m.body)}">Open in Gmail</a><a class="btn" href="mailto:${esc(m.to)}?subject=${q(m.sub)}&body=${q(m.body)}">Mail app</a><button data-copymail="${i}">Copy</button><button data-sent="${i}">I sent it</button></div></div>`}
+function chat(){S.chat=S.chat||[];const b=(r,t,live)=>`<div class="msg ${r}"${live?' id="live"':''}>${esc(t)}</div>`;
+return `<div id="log"><div class="row">${FILL.map(x=>`<button class="idea" data-fill="${x[1]}">${x[0]}</button>`).join('')}</div>${S.chat.length?'':b('assistant','Hello Fatima. I can help with university, school and work emails, German, forms, your budget, tasks and questions that need the internet. What shall we do?')}${S.chat.map((x,i)=>b(x.role,x.content)+(x.mail?mailCard(x.mail,i):'')+(x.src||[]).map(u=>`<a class="src" href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.title||u.url)}</a>`).join('')+(x.role==='assistant'?`<button class="src" data-copy="${i}">Copy</button><button class="src" data-say="${i}">Read aloud</button>`:'')).join('')}${Q.busy?b('user',Q.q)+b('assistant',Q.live||'Thinking…',1):''}<p role="status">${Q.err}</p></div><div class="composer">${Q.img?`<div class="m">Photo attached: ${esc(Q.img.name)}</div>`:''}<textarea id="q" rows="2" aria-label="Your message" placeholder="Ask anything, in English, German or Urdu"></textarea><div class="row between"><label class="btn">📎 Photo<input type="file" accept="image/*" data-img="1" hidden></label><button data-clear="1"${Q.busy?' disabled':''}>Clear chat</button><button data-send="1"${Q.busy?' disabled':''}>Send</button></div></div>`}
+function tools(msg){const t=(name,description,props,execute)=>({name,description,inputSchema:{type:'object',properties:Object.fromEntries(props.map(k=>[k,{type:'string'}])),required:props},execute});
+return[t('open_section',`Open a section of the website: ${Object.keys(TABS).join(', ')}`,['section'],a=>{if(!TABS[a.section])throw new Error('No such section');tab=a.section;return 'opened'}),
+t('set_document',`Set a document's status: ${ST.doc.join(', ')}`,['document','status'],a=>{if(!DOCS.concat(S.docs).includes(a.document)||!ST.doc.includes(a.status))throw new Error('Unknown document or status');S.st['d:'+a.document]=a.status;save();return 'saved'}),
+t('tick_life_item','Mark a life admin item done, using its exact text',['item'],a=>{if(!Object.keys(LIFE).flatMap(items).includes(a.item))throw new Error('Unknown item');S.st['l:'+a.item]=true;save();return 'ticked'}),
+t('search_web','Search the internet for current facts. Never include personal details.',['query'],async a=>{const r=await AI(a.query,{webSearch:true,cache:false});const src=(r.sources||[]).filter(x=>/^https:/.test(x.url)).slice(0,4);if(!src.length)return 'No web sources returned; say this is unverified: '+r.text;Q.src=src;return r.text.slice(0,4000)}),
+t('prepare_email','Show a ready-to-send email card. It is NOT sent. attachments: comma-separated document names, or empty.',['to','subject','body','attachments'],a=>{if(!Object.values(book()).includes(a.to)&&!msg.includes(a.to))throw new Error('Unknown address. Use a saved contact or ask her for the address.');Q.mail={to:a.to,sub:a.subject,body:a.body,att:a.attachments.split(',').map(x=>x.trim()).filter(Boolean)};return 'Draft card shown'}),
+t('save_contact','Save an email contact she gave you',['name','email'],a=>{S.contacts={...S.contacts,[a.name]:a.email};save();return 'saved'}),
+t('add_task','Add to her task list',['text'],a=>{S.tasks.push({t:a.text});save();return 'added'}),
+t('add_expense','Record spending in euros',['amount','description'],a=>{const v=Math.abs(+a.amount);if(!v)throw new Error('Bad amount');S.money.push({n:a.description,v:-v,d:iso(),c:'Other'});save();return 'recorded'}),
+t('set_status',`Set a university application status: ${ST.uni.join(', ')}`,['university','status'],a=>{const u=U.find(u=>u[1]===a.university);if(!u||!ST.uni.includes(a.status))throw new Error('Unknown university or status');S.st['u:'+u[0]+u[1]]=a.status;save();return 'saved'})]}
+async function send(text){if(Q.busy||!text)return;if($('#q'))$('#q').value='';Object.assign(Q,{busy:true,q:text,live:'',err:'',src:[],mail:null});render();
+try{if(!AI)throw{code:'unavailable'};
+const sys=`You are Fatima Sajjad's personal assistant, a capable general helper for studies, her school, her employer, emails, letters, German practice and daily life in Germany. She is a 2nd-year Pflegefachfrau trainee with a Bachelor in Applied Psychology from Pakistan, planning a Master's. Be warm, professional and concise, in plain text without markdown. Never invent facts, deadlines or addresses; use search_web for current facts. For any email use prepare_email (German for school, employer and German universities unless she asks otherwise). You cannot send or attach; she does that from the card.
+Her address: ${S.date.address||HOME_ADDR}
+Her providers and offices: ${DIR.map(d=>`${d[1]} (${d[0]}): ${d[3].map(n=>n.join(' ')).join(', ')} ${d[4]}`).join(' | ')}
+Today: ${iso()}
+Contacts: ${JSON.stringify(book())}
+Universities (checked 26 Dec 2026): ${U.map(u=>`${u[1]}: ${u[0]}, ${u[5]}. ${u[6]} Status ${S.st['u:'+u[0]+u[1]]||'To research'}`).join(' | ')}
+Documents: ${DOCS.concat(S.docs).map(x=>`${x}: ${S.st['d:'+x]||'Missing'}`).join('; ')}
+Life admin items: ${Object.keys(LIFE).flatMap(items).join('; ')}
+Open tasks: ${S.tasks.filter(x=>!x.d).map(x=>x.t).join('; ')||'none'}`;
+const h=S.chat.slice(-10).map(x=>({role:x.role,content:x.content+(x.mail?`\n[Draft to ${x.mail.to}: ${x.mail.sub}\n${x.mail.body}]`:'')}));h.push({role:'user',content:text});h[0]={role:'user',content:sys+'\n\nMessage: '+h[0].content};
+if(Q.img&&!(await AI.limits()).images)Q.img=null,Q.err='Photos are not supported in this view.';
+const r=await AI(h,{...(Q.img?{images:[Q.img]}:{}),cache:false,tools:tools(text),onText:({text})=>{Q.live=text;const el=$('#live');if(el)el.textContent=text}});
+S.chat.push({role:'user',content:text},{role:'assistant',content:r.text,src:Q.src,mail:Q.mail});Q.img=null;save()}
+catch(e){Q.err=e.code==='rate_limited'?'Too many requests. Wait a little and try again.':'The assistant is not available. Open this page signed in to Claude and allow AI access, then try again.'}
+Q.busy=false;render();if(Q.err&&$('#q'))$('#q').value=text}
+const DL=[['EHB online info session','2027-01-05T16:00:00+01:00'],['EHB, Berlin Public Health, Bielefeld deadline (usual date)','2027-07-15T23:59:00+02:00'],['FernUni enrolment closes (usual date)','2027-07-31T23:59:00+02:00'],['Jade uni-assist deadline (usual date)','2027-08-15T23:59:00+02:00']];
+const days=d=>Math.ceil((new Date(d)-Date.now())/864e5);
+const CARDS=[['der Blutdruck','blood pressure'],['die Übergabe','shift handover'],['der Verband','dressing, bandage'],['die Spritze','injection, syringe'],['der Dekubitus','pressure ulcer'],['die Lagerung','patient positioning'],['die Anamnese','patient history'],['die Sturzprophylaxe','fall prevention'],['die Ausscheidung','elimination'],['die Vitalzeichen','vital signs']];
+let card=0,flip=false,end=0;
+const LIFE={'Residence and registration':['Anmeldung (address registration) is up to date','Residence permit renewal appointment booked in good time','Passport valid for at least 12 more months','Scans of all papers saved in a private drive'],'Health and insurance':['Health insurance card checked','Family Doctor (Hausarzt) chosen','Liability insurance (Haftpflicht) considered'],'Home':['Rental contract and deposit receipt saved','Rundfunkbeitrag sorted for your household'],'Money and tax':['Tax return filed (training pay can bring a refund)','Tax ID and social insurance number kept safe'],'Safety and people':['Emergency contact saved in your phone','A trusted person knows your address','One social activity planned this month']};
+const HELP=[['Ambulance and fire','112'],['Police','110'],['Non-urgent doctor, nights and weekends','116117'],['Violence against women helpline','116016'],['Someone to talk to (TelefonSeelsorge)','08001110111'],['Block a bank card','116116']];
+function home(){const d=DOCS.concat(S.docs),have=d.filter(x=>(S.st['d:'+x]||'Missing')!=='Missing').length,all=Object.keys(LIFE).flatMap(items),life=all.filter(x=>S.st['l:'+x]).length,done=S.tasks.filter(t=>t.d).length,sent=U.filter(u=>['Emailed them','Applied','Admitted'].includes(S.st['u:'+u[0]+u[1]])).length;
+const ring=(t,n,m,l)=>`<button class="tile" data-tab="${t}"><div class="ring" style="--p:${m?n/m*100:0}">${n}/${m}</div>${l}</button>`;
+return `<div class="grid">${[["Universities","Find your Master’s","#2563eb"],["Life","Contacts and help","#be123c"],["Money","Plan your money","#15803d"],["Study","School and work","#7c3aed"]].map(x=>`<button class="tile feature" data-tab="${x[0]}" style="--c:${x[2]}"><b>${x[1]}</b>Open →</button>`).join("")}</div><div class="item">${ART}<h3 style="text-align:center">Future nurse, psychologist and Master’s graduate</h3></div><div class="grid">${ring('Documents',have,d.length,'Documents ready')}${ring('Universities',sent,U.length,'Universities contacted')}${ring('Tasks',done,S.tasks.length,'Tasks done')}${ring('Life',life,all.length,'Life admin')}</div><h2>Coming up</h2>${DL.filter(x=>days(x[1])>=0).map(x=>`<div class="item row"><span class="big">${days(x[1])}</span><span>days to ${x[0]}</span></div>`).join('')}${S.date.permit?`<div class="item row"><span class="big">${days(S.date.permit)}</span><span>days left on residence permit</span></div>`:''}<h2>Take a breath</h2><div class="breath" aria-hidden="true"></div><p class="m" style="text-align:center">Breathe in as it grows, out as it shrinks.</p>${gallery()}`}
+function study(){return `<h2>German for the ward</h2><button class="flash" data-flip="1">${CARDS[card][flip?1:0]}</button><p><button data-next="1">Next card</button> <span class="m">${card+1} of ${CARDS.length}. Tap the card to flip.</span></p><h2>Focus timer</h2><div class="item row"><span class="big" id="tm">25:00</span><button data-timer="25">Study 25 min</button><button data-timer="5">Break 5 min</button></div>`}
+const iso=(d=new Date())=>d.toLocaleDateString('sv-SE');
+let mon=iso().slice(0,7),day='',open=new Set();
+const CATS=['Rent','Groceries','Transport','Phone and internet','Insurance','Study','Family support','Personal','Savings','Salary','Other'];
+const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const bar=(p,warn)=>`<div class="bar"><i style="width:${Math.min(100,p)}%${warn?';background:#d9364f':''}"></i></div>`;
+function money(){S.money.forEach(m=>m.d=m.d||iso());const list=S.money.map((m,i)=>({...m,i})).filter(m=>m.d.startsWith(mon)),out=list.filter(m=>m.v<0),inc=list.filter(m=>m.v>0).reduce((a,m)=>a+m.v,0),spent=-out.reduce((a,m)=>a+m.v,0),lim=+S.date.limit||0;
+const [y,mo]=mon.split('-').map(Number),n=new Date(y,mo,0).getDate(),per=Array.from({length:n},(_,i)=>-out.filter(m=>+m.d.slice(8)===i+1).reduce((a,m)=>a+m.v,0)),max=Math.max(1,...per);
+const cats={};out.forEach(m=>cats[m.c||'Other']=(cats[m.c||'Other']||0)-m.v);
+const shown=list.filter(m=>!day||m.d===day).sort((a,b)=>b.d.localeCompare(a.d));
+return `<div class="row between"><button data-mon="-1" aria-label="Previous month">‹</button><h2>${new Date(y,mo-1).toLocaleString('en-GB',{month:'long',year:'numeric'})}</h2><button data-mon="1" aria-label="Next month">›</button></div>
+<div class="grid">${[['Income',inc],['Spent',spent],['Balance',inc-spent]].map(x=>`<div class="tile"><div class="m">${x[0]}</div><div class="big">${eur(x[1])}</div></div>`).join('')}</div>
+<div class="item"><label>Monthly spending limit <input type="number" data-date="limit" value="${esc(S.date.limit)}"></label>${lim?bar(spent/lim*100,spent>lim)+`<div class="m">${spent>lim?eur(spent-lim)+' over the limit':eur(lim-spent)+' left'}</div>`:''}</div>
+<div class="item"><h3>Daily spending</h3><div class="chart">${per.map((v,i)=>{const d=mon+'-'+String(i+1).padStart(2,'0');return `<button data-day="${d}" class="${d===day?'on':''}" aria-label="Day ${i+1}: ${eur(v)}" title="Day ${i+1}: ${eur(v)}"><i style="height:${v/max*100}%"></i></button>`}).join('')}</div><div class="m">${day?'Showing '+day+'. Tap the bar again for the whole month.':'Tap a day to see its entries.'} ${per.filter(v=>!v).length} days with no spending entered.</div></div>
+${Object.keys(cats).length?`<div class="item"><h3>Where it goes</h3>${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div>${esc(c)}: ${eur(v)}${bar(v/spent*100)}</div>`).join('')}</div>`:''}
+<div class="item"><h3>Add an entry</h3><div class="row"><input id="md" type="date" value="${day||iso()}"><select id="mc" aria-label="Category">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><input id="mn" placeholder="Description"><input id="mv" type="number" step="0.01" placeholder="Amount €"><button data-money="-1">Add expense</button><button data-money="1">Add income</button><button data-mcopy="1">Copy last month’s rent and bills</button></div></div>
+${shown.map(m=>`<div class="item row between"><div><b>${esc(m.n)}</b><div class="m">${m.d}, ${esc(m.c||'Other')}</div></div><div>${m.v>0?'+':''}${eur(m.v)} <button data-mdel="${m.i}">Remove</button></div></div>`).join('')||'<p class="m">No entries yet. Add your first one above.</p>'}`}
+const items=g=>LIFE[g].concat((S.date.extra||{})[g]||[]);
+function life(){return `${directory()}<h2>My checklist</h2><div class="item"><label>Residence permit valid until <input type="date" data-date="permit" value="${esc(S.date.permit)}"></label>${S.date.permit?`<div><span class="big">${days(S.date.permit)}</span> days left</div>`:''}</div>${Object.keys(LIFE).map(g=>{const l=items(g),c=l.filter(x=>S.st['l:'+x]).length;return `<details class="item" data-g="${g}"${open.has(g)?' open':''}><summary><b>${g}</b> <span class="m">${c} of ${l.length}</span>${bar(c/l.length*100)}</summary>${l.map(x=>{const due=S.date['due:'+x],k=S.st['l:'+x];return `<div class="task"><label><input type="checkbox" data-life="${esc(x)}"${k?' checked':''}> ${esc(x)}</label>${due&&!k?`<span class="tag">${days(due)<0?'Overdue':days(due)+' days'}</span>`:''}<div class="row"><input type="date" data-date="due:${esc(x)}" value="${esc(due)}" aria-label="Due date"><input data-note="l:${esc(x)}" value="${esc(S.note['l:'+x])}" placeholder="Note"></div></div>`}).join('')}<div class="row"><input id="x-${g}" placeholder="Add your own item"><button data-ladd="${g}">Add</button></div></details>`}).join('')}<h2>Help, one tap away</h2><div class="grid">${HELP.map(x=>`<a class="tile" href="tel:${x[1]}"><div class="big">${x[1]}</div>${x[0]}</a>`).join('')}</div>`}
+function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),1800)}
+document.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)e.target.open?open.add(g):open.delete(g)},true);
+document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value.trim())}});
+function tick(){const f=z=>new Date().toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'});$('#de').textContent='Germany '+f('Europe/Berlin');$('#pk').textContent='Home, Pakistan '+f('Asia/Karachi');
+const t=$('#tm');if(t&&end){const l=Math.max(0,Math.round((end-Date.now())/1000));t.textContent=l?String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0'):'Done!'}}
+setInterval(tick,1000);
+const LOOK={'Evangelische Hochschule Berlin':['EHB','#6d28d9'],'Berlin School of Public Health (ASH, Charité, TU)':['BSPH','#0f766e'],'Hochschule Fulda':['HF','#1d4ed8'],'Jade Hochschule, Oldenburg':['JH','#0e7490'],'Universität Bielefeld':['BI','#15803d'],'Universität Bremen':['HB','#b91c5c'],'FernUniversität in Hagen':['FU','#b45309']};
+const TABS={Home:['Welcome back, Fatima','Your studies, work and life in one place','#5b4bdb','M3 11l9-8 9 8M5 10v10h14V10'],Universities:['Universities','Your Master’s shortlist','#2563eb','M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5'],Documents:['Documents','Everything ready for applications','#0f766e','M6 3h8l4 4v14H6zM9 12h6M9 16h6'],Study:['School and work','Ausbildung, shifts and German','#7c3aed','M4 5q4-1 8 1 4-2 8-1v14q-4-1-8 1-4-2-8-1zM12 6v14'],Tasks:['Tasks','What needs doing next','#c2410c','M4 6l2 2 3-3M12 7h8M4 16l2 2 3-3M12 17h8'],Money:['Budget','Track each month, day by day','#15803d','M3 7h18v12H3zM3 11h18M7 15h3'],Life:['Life in Germany','Permits, health, home and help','#be123c','M12 21C5 16 3 12 3 8a5 5 0 019-2 5 5 0 019 2c0 4-2 8-9 13z'],Backup:['Backup','Keep a safe copy','#475569','M12 3v12m-5-5l5 5 5-5M4 21h16']};
+let chatOpen=false,P=[];try{P=JSON.parse(localStorage.getItem('fatima-photos'))||[]}catch(e){}
+const savePhotos=()=>{try{localStorage.setItem('fatima-photos',JSON.stringify(P))}catch(e){toast('Photo storage is full')}};
+function renderChat(){const p=$('#panel');p.hidden=!chatOpen;if(!chatOpen)return;const v=$('#q')?.value||'';$('#chat').innerHTML=chat();$('#q').value=v;const l=$('#log');l.scrollTop=l.scrollHeight}
+const person=(x,cl,hair,skin,extra)=>`<g transform="translate(${x})"><path d="M0 200v-45q0-40 50-40t50 40v45z" fill="${cl}" stroke="#c9ccef"/><rect x="40" y="90" width="20" height="30" rx="9" fill="${skin}"/><circle cx="50" cy="66" r="36" fill="${hair}"/><circle cx="50" cy="72" r="28" fill="${skin}"/><path d="M22 64q8-30 38-27t18 27q-26 0-38-17-4 13-18 17z" fill="${hair}"/><circle cx="40" cy="73" r="3" fill="#2b1b2e"/><circle cx="60" cy="73" r="3" fill="#2b1b2e"/><path d="M41 85q9 7 18 0" fill="none" stroke="#2b1b2e" stroke-width="2.5"/>${extra}</g>`;
+const ART=`<svg class="art" viewBox="0 0 360 200" role="img" aria-label="Illustration of a nurse, a doctor and a graduate"><circle cx="180" cy="105" r="95" fill="#8b7cf6" opacity=".18"/>${person(10,'#0f9f8f','#3a2233','#e8b48f','<path d="M62 145h18M71 136v18" stroke="#fff" stroke-width="6"/>')}${person(130,'#fff','#241a1a','#b9825f','<path d="M34 118q0 44 18 44t18-44" fill="none" stroke="#2b2f52" stroke-width="4"/><circle cx="52" cy="164" r="7" fill="#9aa0c8"/>')}${person(250,'#5b4bdb','#4a2c1d','#f1c7a5','<path d="M10 40l40-18 40 18-40 16z" fill="#11132e"/><path d="M84 43v26" stroke="#e8a13a" stroke-width="4"/>')}</svg>`;
+const gallery=()=>`<h2>My photos</h2><div class="shots">${P.map((u,i)=>`<figure><img src="${esc(u)}" alt="My photo ${i+1}"><button class="src" data-pdel="${i}">Remove</button></figure>`).join('')}</div><label class="btn">＋ Add a photo<input type="file" accept="image/*" data-photo="1" hidden></label>`;
+function addPhoto(f){const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);P=[...P,c.toDataURL('image/jpeg',.75)].slice(-6);savePhotos();render()};img.onerror=()=>toast('That photo could not be read');img.src=url}
+function scene(){const c=$('#three');if(!window.THREE||!c)return;try{const T=THREE,R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true}),sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100),all=new T.Group();cam.position.z=10;sc.add(all,new T.AmbientLight(0xffffff,.65));const L=new T.DirectionalLight(0xffffff,.8);L.position.set(3,4,6);sc.add(L);
+const m=(g,col)=>new T.Mesh(g,new T.MeshStandardMaterial({color:col,roughness:.3,metalness:.2})),B=(x,y,z)=>new T.BoxGeometry(x,y,z),grp=(...a)=>{const g=new T.Group();g.add(...a);return g};
+const top=m(B(1.9,.15,1.9),0xf4f5ff);top.rotation.y=.78;const base=m(new T.CylinderGeometry(.65,.7,.55,32),0xc9ccef);base.position.y=-.32;
+const h=new T.Shape();h.moveTo(0,-1);h.bezierCurveTo(-1.6,0,-1,1.3,0,.5);h.bezierCurveTo(1,1.3,1.6,0,0,-1);
+const objs=[grp(m(B(1.6,.55,.55),0xff6b8b),m(B(.55,1.6,.55),0xff6b8b)),grp(top,base),m(new T.ExtrudeGeometry(h,{depth:.35,bevelSize:.1,bevelThickness:.1}),0xffb4c6),m(new T.TorusGeometry(.6,.18,20,48),0x7ee0d2)];
+[[-2.4,.3],[0,.8],[2.3,-.2],[.2,-1.4]].forEach((q,i)=>{objs[i].position.set(q[0],q[1],0);all.add(objs[i])});
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const size=()=>{R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix();R.render(sc,cam)};addEventListener('resize',size);size();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function loop(t=0){objs.forEach((o,i)=>{o.rotation.y=t/1400+i;o.rotation.x=Math.sin(t/1800+i)*.3;o.position.z=Math.sin(t/1100+i*2)*.6});all.rotation.y=mx*.6;all.rotation.x=my*.4;R.render(sc,cam);requestAnimationFrame(loop)})()}catch(e){}}
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest?.('.tile,.uni');document.querySelectorAll?.('[data-tilt]').forEach(x=>{if(x!==c){x.style.transform='';delete x.dataset.tilt}});if(!c)return;const r=c.getBoundingClientRect();c.dataset.tilt=1;c.style.transform=`perspective(800px) rotateX(${((r.top+r.height/2-e.clientY)/r.height)*6}deg) rotateY(${((e.clientX-r.left-r.width/2)/r.width)*6}deg)`});
+let LOGO={};try{LOGO=JSON.parse(localStorage.getItem('fatima-logos'))||{}}catch(e){}
+function addLogo(name,f){const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,160/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);LOGO[name]=c.toDataURL('image/png');try{localStorage.setItem('fatima-logos',JSON.stringify(LOGO))}catch(e){}render()};img.onerror=()=>toast('That image could not be read');img.src=url}
+const HOME_ADDR='Wiclefstraße 65, VH 2. OG, Whg. 61, Berlin';
+const DIR=[
+['Health insurance','BARMER','Cover, specialist appointments, medical advice by phone',[['Service','0800 333 1010'],['English service','0800 333 0060'],['Teledoktor','0800 3333 500']],'https://www.barmer.de'],
+['Bank','Deutsche Bank','Account, cards and online banking',[['24/7 service','069 910 10000'],['Block credit card','069 910 10035'],['Online banking help','069 910 10030']],'https://www.deutsche-bank.de/pk/service-und-kontakt.html'],
+['Electricity','E.ON Strom','Bill, monthly payment, meter reading, moving',[['Customer service','0871 95 38 62 00']],'https://www.eon.de'],
+['Power cut','Stromnetz Berlin','Outages, whoever your supplier is',[['24/7 outage line','0800 211 2525']],'https://www.stromnetz.berlin'],
+['Gas and water faults','Berlin networks','Leaks and supply faults',[['Gas','030 78 72 72'],['Water','0800 292 75 87']],''],
+['Residence permit','LEA Berlin','Training cases are listed at Keplerstraße 2. Post goes to Friedrich-Krause-Ufer 24, 13353 Berlin',[['Phone','030 90269 4000']],'https://www.berlin.de/einwanderung/'],
+['City services','Bürgertelefon 115','Address registration and Bürgeramt appointments',[['Call','115']],'https://service.berlin.de'],
+['Broadcast fee','Rundfunkbeitrag','Register, change address',[],'https://www.rundfunkbeitrag.de'],
+['Transport','BVG','Tickets and timetables',[],'https://www.bvg.de'],
+['Rent questions','Berliner Mieterverein','Tenant advice for members',[],'https://www.berliner-mieterverein.de'],
+['Employer','Pro Seniore Märchenbrunnen','Shifts, sick calls, contract',[['Phone','030 2439509']],'https://maerchenbrunnen.pro-seniore.de'],
+['School','Meco Akademie','Timetable, exams, certificates',[['Phone','030 810058200']],'https://www.meco-akademie.de']];
+const GUIDES=[['I am sick and cannot work','Call your employer before the shift starts and tell your school. See a doctor, and ask your employer from which day a sick note is needed.'],['My bank card is lost','Block it at once: 116 116 or the Deutsche Bank numbers below. If stolen, report it to the police.'],['The power is off','Check your fuse box, then ask a neighbour. If others are affected, call Stromnetz Berlin on 0800 211 2525.'],['I am moving flat','Register the new address (usually within 14 days). Tell E.ON at least 14 days ahead, and update Barmer, the bank, school, employer, LEA and Rundfunkbeitrag.'],['My residence permit expires soon','Apply to LEA well before the expiry date and keep proof that you applied.'],['I got a letter I do not understand','Open the assistant, attach a photo of the letter and ask what to do and by when.']];
+function directory(){return `<h2>My home</h2><div class="item"><label>My address<input class="full" data-date="address" value="${esc(S.date.address||HOME_ADDR)}"></label></div><h2>What do I do if…</h2>${GUIDES.map(g=>`<details class="item" data-g="${g[0]}"${open.has(g[0])?' open':''}><summary><b>${g[0]}</b></summary><p>${g[1]}</p><button class="primary" data-fill="Help me with this step by step: ${g[0]}. ">Ask the assistant</button></details>`).join('')}<h2>Who to contact</h2><div class="dir">${DIR.map(d=>`<div class="item"><div class="m">${d[0]}</div><h3>${d[1]}</h3><p class="m">${d[2]}</p>${d[3].map(n=>`<a class="btn call" href="tel:${n[1].replace(/ /g,'')}"><span>${n[0]}</span><b>${n[1]}</b></a>`).join('')}<div class="row">${d[4]?`<a href="${d[4]}" target="_blank" rel="noopener">Website</a>`:''}<button data-fill="Write a letter or email to ${d[1]} about ">Write to them</button></div></div>`).join('')}</div>`}
+const ST={doc:['Missing','Ready','Certified copy done','Translated'],uni:['To research','Emailed them','Preparing','Applied','Admitted','Not eligible']};
+let tab='Home',F={f:'',l:'',m:'',c:''};
+const sel=(k,o)=>`<select data-st="${esc(k)}" aria-label="Status">${o.map(x=>`<option${S.st[k]===x?' selected':''}>${x}</option>`).join('')}</select>`;
+const fld=(k,obj,ph)=>`<input class="full" data-${obj}="${esc(k)}" value="${esc(S[obj][k])}" placeholder="${ph}">`;
+const add=(t,ph)=>`<div class="row"><input id="new" placeholder="${ph}"><button data-add="${t}">Add</button></div>`;
+function render(){
+$('#nav').innerHTML=Object.keys(TABS).map(t=>`<button data-tab="${t}" aria-pressed="${t===tab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TABS[t][3]}"/></svg>${t==='Chat'?'Assistant':t}</button>`).join('');
+const [title,sub,col]=TABS[tab];$('#h1').textContent=title;$('#sub').textContent=sub;document.documentElement.style.setProperty('--sec',col);
+let h='';
+if(tab==='Universities'){
+const all=U.concat(S.unis.map(n=>[n,'Added by you','Other','Other','Check part-time','Check fee','',''])),names=['field','location','study mode','cost'];
+h='<p class="m">Checked online on 26 December 2026. A starting list, not every programme in Germany. Confirm on each official page. Clinical psychology is left out as a focus.</p><div class="row">'+
+[['f',2],['l',3],['m',4],['c',5]].map(([k,i],j)=>`<select data-f="${k}" aria-label="${names[j]}"><option value="">Any ${names[j]}</option>${[...new Set(all.map(u=>u[i]))].map(v=>`<option${F[k]===v?' selected':''}>${v}</option>`).join('')}</select>`).join('')+'</div>';
+const list=all.filter(u=>['f','l','m','c'].every((k,i)=>!F[k]||u[i+2]===F[k]));
+h+='<div class="unis">'+list.map(u=>{const k='u:'+u[0]+u[1],c=C[u[1]],[ab,col]=LOOK[u[1]]||['+','#475569'];return `<article class="uni" style="--u:${col}"><div class="head"><span class="mono">${LOGO[u[1]]?`<img src="${esc(LOGO[u[1]])}" alt="">`:ab}</span><div><h3>${esc(u[1])}</h3><div>${esc(u[0])}</div></div></div><div class="body">${[2,3,4,5].map(i=>`<span class="chip">${u[i]}</span>`).join('')}<p>${u[6]}</p>${c?`<details><summary>Contact and requirements</summary><p><a href="mailto:${c[0]}">${c[0]}</a><br>${c[1]}</p><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}<div class="row">${c?`<button class="primary" data-write="${esc(u[1])}">Email with assistant</button>`:''}${u[7]?`<a class="btn" href="${u[7]}" target="_blank" rel="noopener">Website</a>`:''}</div><details data-g="${esc(u[1])}"${open.has(u[1])?' open':''}><summary>Track my application</summary><p>${sel(k,ST.uni)}</p>${fld(k,'note','Notes, deadline, contact')}<label class="src">＋ Add logo image<input type="file" accept="image/*" data-logo="${esc(u[1])}" hidden></label></details></div></article>`}).join('')+'</div>'+(list.length?'':'<p>No match. Change a filter.</p>');
+h+=add('unis','Add a programme you found')}
+if(tab==='Documents'){
+const d=DOCS.concat(S.docs),n=d.filter(x=>(S.st['d:'+x]||'Missing')!=='Missing').length;
+h=`<h2>Documents</h2><p>${n} of ${d.length} in hand</p><progress max="${d.length}" value="${n}"></progress>`+d.map(x=>`<div class="item"><div class="row"><h3>${esc(x)}</h3>${sel('d:'+x,ST.doc)}</div>${fld(x,'link','Paste a private Drive link')}${/^https?:\/\//.test(S.link[x])?`<a href="${esc(S.link[x])}" target="_blank" rel="noopener">Open file</a>`:''}</div>`).join('')+add('docs','Add a document')}
+if(tab==='Tasks'){
+h='<h2>Tasks and other work</h2>'+add('tasks','What needs doing?')+S.tasks.map((t,i)=>`<div class="item row"><label><input type="checkbox" data-done="${i}"${t.d?' checked':''}> ${t.d?'<s>':''}${esc(t.t)}${t.d?'</s>':''}</label><button data-del="${i}">Remove</button></div>`).join('')}
+if(tab==='Study'){
+h='<div class="grid">'+[['Employer','Pro Seniore Märchenbrunnen','berlin.maerchenbrunnen@pro-seniore.com','030 2439509'],['School','Meco Akademie','info@meco-akademie.de','030 810058200']].map(x=>`<div class="item"><div class="m">${x[0]}</div><h3>${x[1]}</h3><p style="overflow-wrap:anywhere">${x[2]}<br>${x[3]}</p><button class="primary" data-write="${x[1]}">Email with assistant</button></div>`).join('')+'</div><div class="item"><h3>Before applying for a Master’s</h3>Ask the Ausländerbehörde whether studying is allowed with your current residence permit, and check your Ausbildung contract.</div>'+['Exam dates and topics','Praxiseinsätze','Vacation and shift notes'].map(x=>`<div class="item"><h3>${x}</h3>${fld(x,'note','Write here')}</div>`).join('')+study()}
+if(tab==='Home')h=home();
+if(tab==='Money')h=money();
+if(tab==='Life')h=life();
+if(tab==='Backup')h='<h2>Backup</h2><p>Your entries stay in this browser only. Copy this text somewhere safe, or paste an old copy and restore.</p><textarea id="bk" rows="8">'+esc(JSON.stringify(S))+'</textarea><button data-restore="1">Restore</button><p id="msg" role="status"></p>';
+$('#view').innerHTML=h;$('#cta').hidden=tab!=='Home';renderChat();tick()}
+document.addEventListener('click',e=>{const d=(e.target.closest('button')||e.target).dataset;
+if(d.chat)chatOpen=!chatOpen;
+else if(d.pdel){P.splice(+d.pdel,1);savePhotos()}
+else if(d.say){if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(S.chat[d.say].content))}else toast('Read aloud is not available here');return}
+else if(d.tab){tab=d.tab;window.scrollTo?.(0,0)}
+else if(d.flip)flip=!flip;
+else if(d.copy){navigator.clipboard?.writeText(S.chat[d.copy].content).then(()=>toast('Copied'),()=>toast('Could not copy'));return}
+else if(d.next){card=(card+1)%CARDS.length;flip=false}
+else if(d.timer){end=Date.now()+d.timer*6e4;return tick()}
+else if(d.money){const n=$('#mn').value.trim()||$('#mc').value,v=Math.abs(+$('#mv').value),dt=$('#md').value||iso();if(!v)return toast('Enter an amount');S.money.push({n,v:v*d.money,d:dt,c:$('#mc').value});mon=dt.slice(0,7);day='';toast('Entry saved')}
+else if(d.mon){const [y,m]=mon.split('-').map(Number);mon=iso(new Date(y,m-1+ +d.mon,1)).slice(0,7);day=''}
+else if(d.day)day=day===d.day?'':d.day;
+else if(d.mcopy){const [y,m]=mon.split('-').map(Number),prev=iso(new Date(y,m-2,1)).slice(0,7),add=S.money.filter(x=>x.d.startsWith(prev)&&['Rent','Phone and internet','Insurance'].includes(x.c)&&!S.money.some(z=>z.d.startsWith(mon)&&z.n===x.n));add.forEach(x=>S.money.push({...x,d:mon+'-01'}));toast(add.length+' entries copied')}
+else if(d.ladd){const v=document.getElementById('x-'+d.ladd).value.trim();if(!v)return;const x=S.date.extra=S.date.extra||{};(x[d.ladd]=x[d.ladd]||[]).push(v);toast('Item added')}
+else if(d.mdel)S.money.splice(+d.mdel,1);
+else if(d.send)return send($('#q').value.trim());
+else if(d.clear){S.chat=[];Q.err=''}
+else if(d.write||d.fill){const t=d.fill||`Write an email to ${d.write} about `;chatOpen=true;render();$('#q').value=t;$('#q').focus();return}
+else if(d.copymail){const m=S.chat[d.copymail].mail;navigator.clipboard?.writeText(m.sub+'\n\n'+m.body).then(()=>toast('Copied'),()=>toast('Could not copy'));return}
+else if(d.sent){const to=S.chat[d.sent].mail.to,u=U.find(u=>C[u[1]][0]===to);if(u)S.st['u:'+u[0]+u[1]]='Emailed them';toast(u?'Marked as emailed':'Noted')}
+else if(d.add){const v=$('#new').value.trim();if(!v)return;d.add==='tasks'?S.tasks.push({t:v}):S[d.add].push(v)}
+else if(d.del)S.tasks.splice(+d.del,1);
+else if(d.restore){try{const x=JSON.parse($('#bk').value);if(!Array.isArray(x.tasks))throw 0;S=Object.assign(S,x)}catch(err){$('#msg').textContent='That text is not a valid backup.';return}}
+else return;save();render()});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+if(d.img){Q.img=t.files[0];return renderChat()}
+if(d.photo){if(t.files[0])addPhoto(t.files[0]);return}
+if(d.logo!==undefined){if(t.files[0])addLogo(d.logo,t.files[0]);return}
+if(d.life){S.st['l:'+d.life]=t.checked;save();if(t.checked)toast('Well done, one more sorted');return render()}
+if(d.date){S.date[d.date]=t.value;save();return render()}
+if(d.f!==undefined){F[d.f]=t.value;return render()}
+if(d.st!==undefined)S.st[d.st]=t.value;
+else if(d.link!==undefined)S.link[d.link]=t.value;
+else if(d.note!==undefined)S.note[d.note]=t.value;
+else if(d.done!==undefined)S.tasks[d.done].d=t.checked;
+else return;save();if(d.note===undefined)render()});
+render();scene();
+</script></body></html>
